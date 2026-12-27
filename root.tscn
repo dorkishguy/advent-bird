@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://ddrce0awk3yn2"]
+
+[ext_resource type="Texture2D" uid="uid://bjih5p71f3orc" path="res://assets/bg.png" id="1_jnlp7"]
+[ext_resource type="Script" uid="uid://do2jhb60nql7f" path="res://root.gd" id="1_l8v81"]
+[ext_resource type="Script" uid="uid://d1ql1ejy6jjw8" path="res://playah.gd" id="3_l8v81"]
+[ext_resource type="Texture2D" uid="uid://cc8bv6nhs4pka" path="res://assets/1000010373.png" id="4_28aoi"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_28aoi"]
+radius = 27.0
+height = 59.000015
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jnlp7"]
+radius = 15.0
+height = 36.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_8ovjs"]
+height = 48.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jnlp7"]
+size = Vector2(882, 93)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l8v81"]
+size = Vector2(942.5, 87)
+
+[node name="Root" type="Node2D" unique_id=898176801]
+script = ExtResource("1_l8v81")
+
+[node name="Bg" type="Parallax2D" parent="." unique_id=1058056466]
+repeat_size = Vector2(864, 0)
+repeat_times = 3
+
+[node name="Bg" type="Sprite2D" parent="Bg" unique_id=1395954899]
+texture_filter = 1
+texture = ExtResource("1_jnlp7")
+offset = Vector2(432, 384)
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1028831201]
+
+[node name="Label" type="Label" parent="UI" unique_id=171723644]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 18.0
+offset_top = 70.0
+offset_right = 18.0
+offset_bottom = 207.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 48
+text = "o
+"
+horizontal_alignment = 1
+
+[node name="Playah" type="CharacterBody2D" parent="." unique_id=1900453540]
+position = Vector2(0, 320)
+motion_mode = 1
+script = ExtResource("3_l8v81")
+
+[node name="Sprite2D" type="Sprite2D" parent="Playah" unique_id=1806166765]
+position = Vector2(121, -49)
+texture = ExtResource("4_28aoi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Playah" unique_id=2027808750]
+position = Vector2(128, -54)
+rotation = -1.5707964
+shape = SubResource("CapsuleShape2D_28aoi")
+
+[node name="Camera2D" type="Camera2D" parent="Playah" unique_id=684455494]
+position = Vector2(121, -49)
+limit_left = 0
+limit_top = 0
+limit_bottom = 768
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Playah" unique_id=1286854253]
+position = Vector2(136, -81)
+rotation = -1.5707964
+shape = SubResource("CapsuleShape2D_jnlp7")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Playah" unique_id=2139158202]
+position = Vector2(110, -30)
+shape = SubResource("CapsuleShape2D_8ovjs")
+
+[node name="Borders" type="StaticBody2D" parent="." unique_id=197698810]
+
+[node name="Top" type="CollisionShape2D" parent="Borders" unique_id=2078510223]
+position = Vector2(432, -46)
+shape = SubResource("RectangleShape2D_jnlp7")
+
+[node name="Bottom" type="CollisionShape2D" parent="Borders" unique_id=908986047]
+position = Vector2(444.25, 812)
+shape = SubResource("RectangleShape2D_l8v81")
